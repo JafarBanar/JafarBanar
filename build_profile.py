@@ -197,7 +197,7 @@ def main():
         (30, header(f"jafar@banar")),
         (50, kv(["OS"], "macOS, Linux, Windows")),
         (70, kv(["Uptime"], uptime(s["created"]))),
-        (90, kv(["Host"], "Chalmers University of Technology")),
+        (90, kv(["Host"], "AIOpt AB (part-time founder)")),
         (110, kv(["Kernel"], "AI/ML & Signal Processing Engineer")),
         (130, kv(["IDE"], "VSCode, Claude Code, MATLAB")),
         (150, [seg(". ", "cc")]),
