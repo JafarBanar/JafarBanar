@@ -34,8 +34,7 @@
 
 ### About
 
-Senior Data Engineer at Volvo Cars (via Sigma Embedded Engineering). Dual-degree PhD candidate at
-Chalmers and TU Eindhoven working on synchronization and calibration for distributed massive MIMO
+Senior data and AI engineer. Dual-degree PhD candidate at Chalmers and TU Eindhoven working on synchronization and calibration for distributed massive MIMO
 and coherent radar. Background spans automotive data platforms, radar and perception validation,
 production LLM/RAG systems, and 4G/5G/6G wireless.
 
