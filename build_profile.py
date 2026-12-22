@@ -8,7 +8,6 @@ Layout inspired by Andrew6rant/Andrew6rant.
 """
 import datetime
 import os
-import time
 import urllib.request
 import json
 
@@ -18,11 +17,11 @@ WIDTH = 60  # visible characters per info line
 
 DARK = {
     "bg": "#161b22", "fg": "#c9d1d9", "key": "#ffa657", "value": "#a5d6ff",
-    "add": "#3fb950", "del": "#f85149", "cc": "#616e7f",
+    "cc": "#616e7f",
 }
 LIGHT = {
     "bg": "#f6f8fa", "fg": "#24292f", "key": "#953800", "value": "#0a3069",
-    "add": "#1a7f37", "del": "#cf222e", "cc": "#c2cfde",
+    "cc": "#c2cfde",
 }
 
 
@@ -34,8 +33,6 @@ def api(url, data=None):
                  "Accept": "application/vnd.github+json"},
     )
     with urllib.request.urlopen(req) as r:
-        if r.status == 202:
-            return None
         return json.loads(r.read().decode())
 
 
@@ -71,24 +68,6 @@ def fetch_stats():
         }}''')["user"]["contributionsCollection"]["totalCommitContributions"]
         commits += c
 
-    added = deleted = 0
-    for repo in d["repositories"]["nodes"]:
-        url = f"https://api.github.com/repos/{repo['nameWithOwner']}/stats/contributors"
-        stats = None
-        for _ in range(5):
-            try:
-                stats = api(url)
-            except Exception:
-                stats = None
-            if stats is not None:
-                break
-            time.sleep(3)
-        for contributor in stats or []:
-            if contributor["author"] and contributor["author"]["login"] == USER:
-                for week in contributor["weeks"]:
-                    added += week["a"]
-                    deleted += week["d"]
-
     return {
         "created": datetime.datetime.fromisoformat(d["createdAt"].replace("Z", "+00:00")),
         "followers": d["followers"]["totalCount"],
@@ -96,8 +75,6 @@ def fetch_stats():
         "stars": sum(n["stargazerCount"] for n in d["repositories"]["nodes"]),
         "contributed": d["repositoriesContributedTo"]["totalCount"],
         "commits": commits,
-        "added": added,
-        "deleted": deleted,
     }
 
 
@@ -169,17 +146,6 @@ def two_col(key1, val1, extra, key2, val2):
     return segs
 
 
-def loc_line(net, added, deleted):
-    prefix = ". Lines of Code:"
-    tail = f"{net} ({added}++, {deleted}--)"
-    dots = WIDTH - len(prefix) - len(tail) - 2
-    return [seg(". ", "cc"), seg("Lines of Code", "key"), seg(":"),
-            seg(" " + "." * max(dots, 1) + " ", "cc"),
-            seg(net, "value"), seg(" ("),
-            seg(added, "add"), seg("++", "add"), seg(", "),
-            seg(deleted, "del"), seg("--", "del"), seg(")")]
-
-
 def render(theme, ascii_lines, panel):
     out = []
     out.append("<?xml version='1.0' encoding='UTF-8'?>")
@@ -194,8 +160,6 @@ size-adjust: 109%;
 }}
 .key {{fill: {theme["key"]};}}
 .value {{fill: {theme["value"]};}}
-.addColor {{fill: {theme["add"]};}}
-.delColor {{fill: {theme["del"]};}}
 .cc {{fill: {theme["cc"]};}}
 text, tspan {{white-space: pre;}}
 </style>''')
@@ -210,7 +174,7 @@ text, tspan {{white-space: pre;}}
         out.append(f'<tspan x="15" y="{start + i * step}">{esc(line)}</tspan>')
     out.append("</text>")
 
-    cls_map = {"key": "key", "value": "value", "add": "addColor", "del": "delColor", "cc": "cc"}
+    cls_map = {"key": "key", "value": "value", "cc": "cc"}
     out.append(f'<text x="390" y="30" fill="{theme["fg"]}">')
     for y, segs in panel:
         parts = ""
@@ -253,7 +217,6 @@ def main():
         (470, two_col("Repos", str(s["repos"]), None,
                       "Commits", fmt(s["commits"]))),
         (490, kv(["Award"], "IEEE ISIT 2025 D2I — 3rd Place")),
-        (510, loc_line(fmt(s["added"] - s["deleted"]), fmt(s["added"]), fmt(s["deleted"]))),
     ]
 
     for name, theme in (("dark_mode.svg", DARK), ("light_mode.svg", LIGHT)):

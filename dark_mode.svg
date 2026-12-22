@@ -10,8 +10,6 @@ size-adjust: 109%;
 }
 .key {fill: #ffa657;}
 .value {fill: #a5d6ff;}
-.addColor {fill: #3fb950;}
-.delColor {fill: #f85149;}
 .cc {fill: #616e7f;}
 text, tspan {white-space: pre;}
 </style>
@@ -80,6 +78,5 @@ text, tspan {white-space: pre;}
 <tspan x="390" y="450"><tspan>- GitHub Stats</tspan><tspan> -———————————————————————————————————————————-</tspan></tspan>
 <tspan x="390" y="470"><tspan class="cc">. </tspan><tspan class="key">Repos</tspan><tspan>:</tspan><tspan class="cc"> ................ </tspan><tspan class="value">56</tspan><tspan> | </tspan><tspan class="key">Commits</tspan><tspan>:</tspan><tspan class="cc"> ................ </tspan><tspan class="value">168</tspan></tspan>
 <tspan x="390" y="490"><tspan class="cc">. </tspan><tspan class="key">Award</tspan><tspan>:</tspan><tspan class="cc"> .................... </tspan><tspan class="value">IEEE ISIT 2025 D2I — 3rd Place</tspan></tspan>
-<tspan x="390" y="510"><tspan class="cc">. </tspan><tspan class="key">Lines of Code</tspan><tspan>:</tspan><tspan class="cc"> ... </tspan><tspan class="value">33,914,383</tspan><tspan> (</tspan><tspan class="addColor">45,839,916</tspan><tspan class="addColor">++</tspan><tspan>, </tspan><tspan class="delColor">11,925,533</tspan><tspan class="delColor">--</tspan><tspan>)</tspan></tspan>
 </text>
 </svg>
